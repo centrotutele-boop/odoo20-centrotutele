@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_nuova_pratica_operatore,Nuova pratica dall'anagrafica,ct.nuova.pratica,ct_team.group_ct_operatore,crud,

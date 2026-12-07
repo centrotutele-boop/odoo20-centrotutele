@@ -1,0 +1,79 @@
+<odoo>
+    <record id="view_new_contact" model="ir.ui.view">
+        <field name="name">res.partner.form.ct.guidata</field>
+        <field name="model">res.partner</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Anagrafica Centro Tutele">
+                <sheet>
+                    <group string="1 · Tipo di anagrafica">
+                        <field name="ct_contact_kind" string="Persona fisica o azienda?" widget="radio" required="1" readonly="id or context.get('ct_employer_creation')"/>
+                        <field name="type" invisible="1"/>
+                    </group>
+                    <group name="ct_new_person" string="2 · Dati della persona" invisible="ct_contact_kind != 'persona'">
+                        <group>
+                            <field name="ct_last_name" required="ct_contact_kind == 'persona'"/>
+                            <field name="ct_first_name" required="ct_contact_kind == 'persona'"/>
+                            <field name="ct_fiscal_code" id="ct_person_cf"/>
+                            <field name="ct_birth_date"/><field name="ct_birth_place"/><field name="ct_birth_province"/>
+                            <field name="ct_birth_note" invisible="not ct_birth_note" nolabel="1"/>
+                        </group>
+                        <group string="Recapiti">
+                            <field name="phone" id="ct_person_phone" widget="phone"/>
+                            <field name="ct_mobile" id="ct_person_mobile" widget="phone"/>
+                            <field name="ct_mobile2" widget="phone"/><field name="ct_mobile3" widget="phone"/>
+                            <field name="email" id="ct_person_email" widget="email"/><field name="ct_pec" id="ct_person_pec" widget="email"/>
+                        </group>
+                        <group string="Lavoro e datore">
+                            <field name="ct_employment"/>
+                            <field name="ct_employer_id" context="{'default_ct_contact_kind':'azienda','default_type':'contact','ct_employer_creation':True,'form_view_ref':'ct_anagrafica_guidata.view_new_contact'}" options="{'no_quick_create': True}"/>
+                            <field name="ct_employer_phone" widget="phone" invisible="not ct_employer_id"/>
+                            <field name="ct_employer_email" widget="email" invisible="not ct_employer_id"/>
+                            <field name="ct_employer_pec" widget="email" invisible="not ct_employer_id"/>
+                        </group>
+                    </group>
+                    <group name="ct_new_company" string="2 · Dati dell’azienda" invisible="ct_contact_kind != 'azienda'">
+                        <group string="Identificazione">
+                            <field name="name" string="Denominazione" required="ct_contact_kind == 'azienda'" force_save="1"/>
+                            <field name="ct_employer_kind" string="Pubblica o privata"/>
+                            <field name="vat" string="Partita IVA"/><field name="ct_fiscal_code" id="ct_company_cf"/>
+                        </group>
+                        <group string="Sede e recapiti">
+                            <field name="street"/><field name="zip"/><field name="city"/><field name="country_id"/>
+                            <field name="phone" id="ct_company_phone" widget="phone"/><field name="ct_mobile" id="ct_company_mobile" widget="phone"/>
+                            <field name="email" id="ct_company_email" widget="email"/><field name="ct_pec" id="ct_company_pec" widget="email"/>
+                        </group>
+                        <group string="3 · Ruolo dell’azienda" invisible="not name">
+                            <field name="ct_creditor_type" string="È titolare del credito?" placeholder="Se sì, scegli la categoria"/>
+                            <field name="ct_is_recovery" string="È una società di recupero crediti?" widget="boolean_toggle"/>
+                            <div class="text-muted" colspan="2">Se non svolge nessuno dei due ruoli, lascia la categoria vuota e il recupero disattivato.</div>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_employer_create" model="ir.ui.view">
+        <field name="name">res.partner.form.ct.employer.create</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="ct_contatti.view_partner_anagrafica_ct"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='ct_employment']//field[@name='ct_employer_id']" position="attributes">
+                <attribute name="options">{'no_quick_create': True}</attribute>
+                <attribute name="context">{'default_ct_contact_kind':'azienda','default_type':'contact','ct_employer_creation':True,'form_view_ref':'ct_anagrafica_guidata.view_new_contact'}</attribute>
+            </xpath>
+            <xpath expr="//page[@name='ct_employment']//field[@name='ct_employer_id']/.." position="after">
+                <div class="text-muted" invisible="ct_employer_id">Se il datore non è in rubrica, digita il nome e scegli «Crea e modifica».</div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_new_contact" model="ir.actions.act_window">
+        <field name="name">Nuova anagrafica</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_new_contact"/>
+        <field name="path">ct-nuova-anagrafica</field>
+        <field name="context">{'default_type':'contact','default_ct_contact_kind':False}</field>
+    </record>
+    <menuitem id="menu_new_contact" name="Nuova anagrafica" parent="contacts.menu_contacts" action="action_new_contact" sequence="2" groups="base.group_partner_manager,base.group_system"/>
+</odoo>

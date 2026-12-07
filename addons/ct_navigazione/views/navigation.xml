@@ -1,0 +1,53 @@
+<odoo>
+    <record id="ct_pratiche.menu_ct_root" model="ir.ui.menu" forcecreate="0">
+        <field name="action" eval="'ir.actions.act_window,%d' % ref('ct_prodotti.action_tutte')" />
+    </record>
+    <menuitem id="menu_debiti" name="Debiti e credito" parent="ct_pratiche.menu_ct_root" sequence="10" groups="base.group_system" />
+    <record id="ct_pratiche.menu_ct_saldo" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_debiti" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="ct_prodotti.menu_esdebitazione" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_debiti" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="ct_prodotti.menu_cartelle" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_debiti" />
+        <field name="sequence">30</field>
+    </record>
+    <record id="ct_prodotti.menu_cqs_pp" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_debiti" />
+        <field name="sequence">40</field>
+    </record>
+    <record id="ct_prodotti.menu_revolving" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_debiti" />
+        <field name="sequence">50</field>
+    </record>
+    <menuitem id="menu_tutela" name="Opposizioni e tutela" parent="ct_pratiche.menu_ct_root" sequence="20" groups="base.group_system" />
+    <record id="ct_prodotti.menu_opposizione_di" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_tutela" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="ct_prodotti.menu_opposizione_pign" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_tutela" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="ct_prodotti.menu_tutela_legale" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_tutela" />
+        <field name="sequence">30</field>
+    </record>
+    <menuitem id="menu_servizi" name="Utenze e auto" parent="ct_pratiche.menu_ct_root" sequence="30" groups="base.group_system" />
+    <record id="ct_prodotti.menu_luce" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_servizi" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="ct_prodotti.menu_gas" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_servizi" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="ct_prodotti.menu_spazio_auto" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="ct_navigazione.menu_servizi" />
+        <field name="sequence">30</field>
+    </record>
+    <menuitem id="menu_quadro" name="Quadro pratiche" parent="ct_pratiche.menu_ct_root" sequence="40" groups="base.group_system" action="ct_quadro.action_quadro" />
+</odoo>

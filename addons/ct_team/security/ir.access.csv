@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_servizio_user,Prodotti lettura,ct.servizio,base.group_user,r,
+access_servizio_admin,Prodotti amministratore,ct.servizio,base.group_system,crud,
+access_team_user,Team lettura,ct.team,base.group_user,r,
+access_team_admin,Team amministratore,ct.team,base.group_system,crud,
+access_pratica_operatore,Pratiche del proprio team o assegnate,ct.pratica,group_ct_operatore,cru,"['|', ('user_id', '=', user.id), ('service', 'in', user.ct_team_ids.servizio_ids.mapped('code'))]"
+access_pratica_responsabile,Tutte le pratiche,ct.pratica,group_ct_responsabile,cru,
+access_quadro_responsabile,Quadro pratiche responsabile,ct.quadro,group_ct_responsabile,r,
+access_pec_read,PEC delle pratiche visibili,ct.richiesta.pec,group_ct_operatore,r,"[('pratica_id', 'access', 'read')]"
+access_pec_write,PEC delle pratiche modificabili,ct.richiesta.pec,group_ct_operatore,cu,"[('pratica_id', 'access', 'write')]"
+access_doc_read,Scadenze delle pratiche visibili,ct.richiesta.doc,group_ct_operatore,r,"[('pratica_id', 'access', 'read')]"
+access_doc_write,Scadenze delle pratiche modificabili,ct.richiesta.doc,group_ct_operatore,cu,"[('pratica_id', 'access', 'write')]"
+access_corr_read,Corrispondenza delle pratiche visibili,ct.corrispondenza.messaggio,group_ct_operatore,r,"[('pratica_id', 'access', 'read')]"
+access_corr_write,Corrispondenza delle pratiche modificabili,ct.corrispondenza.messaggio,group_ct_operatore,cu,"[('pratica_id', 'access', 'write')]"
+access_saldo_read,Contratti delle pratiche visibili,ct.saldo.contratto,group_ct_operatore,r,"[('pratica_id', 'access', 'read')]"
+access_saldo_write,Contratti delle pratiche modificabili,ct.saldo.contratto,group_ct_operatore,cud,"[('pratica_id', 'access', 'write')]"

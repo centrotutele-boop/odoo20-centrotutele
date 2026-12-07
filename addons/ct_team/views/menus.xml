@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="ct_pratiche.menu_ct_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_pratiche.menu_ct_saldo" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_navigazione.menu_debiti" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_navigazione.menu_tutela" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_navigazione.menu_servizi" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_tutte" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_esdebitazione" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_opposizione_di" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_opposizione_pign" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_cartelle" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_cqs_pp" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_revolving" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_luce" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_gas" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_tutela_legale" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_prodotti.menu_spazio_auto" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_operatore'))]"/></record>
+  <record id="ct_navigazione.menu_quadro" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_responsabile'))]"/></record>
+  <record id="ct_quadro.menu_quadro_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_responsabile'))]"/></record>
+  <record id="ct_quadro.menu_riepilogo" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_responsabile'))]"/></record>
+  <record id="ct_quadro.menu_posizioni" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_responsabile'))]"/></record>
+  <record id="ct_quadro.menu_agenda" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_ct_responsabile'))]"/></record>
+    <menuitem id="menu_team" name="Team Centro Tutele" parent="base.menu_users" action="action_team" sequence="10" groups="base.group_system"/>
+</odoo>

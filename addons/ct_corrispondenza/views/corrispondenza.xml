@@ -1,0 +1,30 @@
+<odoo>
+    <record id="view_message_list" model="ir.ui.view">
+        <field name="name">ct.corrispondenza.messaggio.list</field><field name="model">ct.corrispondenza.messaggio</field>
+        <field name="arch" type="xml"><list><field name="create_date"/><field name="channel"/><field name="recipient"/><field name="subject"/><field name="state"/><field name="confirmed_on" optional="show"/></list></field>
+    </record>
+    <record id="view_message_form" model="ir.ui.view">
+        <field name="name">ct.corrispondenza.messaggio.form</field><field name="model">ct.corrispondenza.messaggio</field>
+        <field name="arch" type="xml"><form duplicate="0"><header>
+            <button name="action_preview" type="object" string="Prepara anteprima" class="btn-primary" invisible="state != 'draft'"/>
+            <button name="action_confirm" type="object" string="Conferma e invia" class="btn-primary" invisible="state != 'draft' or not wire" confirm="Confermi l’invio al destinatario indicato, con il testo e i file in anteprima?"/>
+            <button name="action_reset" type="object" string="Torna alla bozza" invisible="state not in ['failed','queued']"/>
+            <field name="state" widget="statusbar" statusbar_visible="draft,queued,sent"/>
+        </header><sheet>
+            <div class="alert alert-info" invisible="state != 'draft'">La preparazione dell’anteprima non invia nulla. Controlla destinatario, testo e file. L’invio parte solo dopo conferma manuale.</div>
+            <div class="alert alert-warning" invisible="state != 'uncertain'">Non reinviare prima di aver verificato casella e ricevute: il gestore potrebbe avere già acquisito il messaggio.</div>
+            <group><field name="pratica_id" readonly="1" force_save="1"/><field name="channel" readonly="state != 'draft'"/><field name="sender"/><field name="recipient" widget="email" readonly="state != 'draft'"/><field name="subject" readonly="state != 'draft'"/></group>
+            <group string="Testo e firma"><field name="body" nolabel="1" readonly="state != 'draft'"/><field name="signature" readonly="state != 'draft'"/></group>
+            <group string="Allegati del fascicolo"><field name="eligible_ids" invisible="1"/><field name="attachment_ids" widget="many2many_tags" domain="[('id','in',eligible_ids)]" options="{'no_create':True}" readonly="state != 'draft'"/>
+                <field name="attachment_summary" invisible="not wire"/><field name="wire_name" invisible="1"/><field name="wire" filename="wire_name" widget="binary" invisible="not wire"/>
+            </group>
+            <group string="Conferma ed esito" invisible="state == 'draft'"><field name="confirmed_by"/><field name="confirmed_on"/><field name="attempted_on"/><field name="diagnosis"/><field name="message_id"/><field name="provider_id" invisible="not provider_id"/></group>
+        </sheet></form></field>
+    </record>
+    <record id="action_messages" model="ir.actions.act_window"><field name="name">Email e PEC della pratica</field><field name="res_model">ct.corrispondenza.messaggio</field><field name="view_mode">list,form</field></record>
+    <record id="view_pratica_corrispondenza" model="ir.ui.view">
+        <field name="name">ct.pratica.form.corrispondenza</field><field name="model">ct.pratica</field>
+        <field name="inherit_id" ref="ct_pratiche.view_ct_pratica_form"/>
+        <field name="arch" type="xml"><xpath expr="//header" position="inside"><button name="action_ct_corrispondenza" type="object" string="Email e PEC" invisible="not id" groups="base.group_system"/></xpath></field>
+    </record>
+</odoo>

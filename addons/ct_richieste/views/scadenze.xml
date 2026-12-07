@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_request_list" model="ir.ui.view">
+    <field name="name">ct.richiesta.doc.list</field><field name="model">ct.richiesta.doc</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="situation == 'overdue'" decoration-warning="situation == 'verify'">
+        <field name="kind"/><field name="pratica_id"/><field name="pec_id"/><field name="received"/>
+        <field name="original_due"/><field name="extended_due" optional="show"/><field name="effective_due"/>
+        <field name="fulfilment"/><field name="situation" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_request_form" model="ir.ui.view">
+    <field name="name">ct.richiesta.doc.form</field><field name="model">ct.richiesta.doc</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="alert alert-warning" role="alert" invisible="received">Data di ricezione da verificare. Registra la data e allega la ricevuta di avvenuta consegna nella scheda PEC.</div>
+          <div class="alert alert-danger" role="alert" invisible="situation != 'overdue'">Scadenza superata e consegna assente o parziale.</div>
+          <group><group><field name="kind"/><field name="pec_id"/><field name="pratica_id"/><field name="received"/><field name="situation" widget="badge"/></group>
+            <group><field name="original_due"/><field name="extended_due" invisible="kind != 'gdpr'"/><field name="effective_due"/><field name="fulfilment"/><field name="completed_date" required="fulfilment == 'complete'" invisible="fulfilment != 'complete'"/></group></group>
+          <group><field name="response_notes"/></group>
+          <group string="Art. 119 TUB" invisible="kind != 'tub'">
+            <group><field name="reminder_early"/><field name="reminder_late"/><div colspan="2" class="text-muted">Usa 0 per disattivare un avviso.</div></group>
+            <group><field name="promised_date"/><field name="bank_reason"/><div colspan="2" class="text-muted">La data promessa non modifica il termine legale.</div></group>
+          </group>
+          <group string="Proroga GDPR" invisible="kind != 'gdpr'">
+            <group><field name="extension_months"/><field name="extension_notice"/><field name="extension_basis"/><field name="extension_reason"/></group>
+            <group><field name="claimed_due"/><field name="extra_holiday"/><field name="extension_state" widget="badge"/></group>
+          </group>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_request_search" model="ir.ui.view">
+    <field name="name">ct.richiesta.doc.search</field><field name="model">ct.richiesta.doc</field>
+    <field name="arch" type="xml">
+      <search><field name="pratica_id"/><field name="pec_id"/><field name="kind"/>
+        <filter name="verify" string="Ricezione da verificare" domain="[('received','=',False),('fulfilment','!=','complete')]"/>
+        <filter name="overdue" string="Scadute" domain="[('effective_due','&lt;', context_today().strftime('%Y-%m-%d')),('fulfilment','!=','complete')]"/>
+        <filter name="partial" string="Parziali" domain="[('fulfilment','=','partial')]"/>
+        <filter name="group_kind" string="Tipo di richiesta" context="{'group_by':'kind'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="view_pec_list" model="ir.ui.view">
+    <field name="name">ct.richiesta.pec.list</field><field name="model">ct.richiesta.pec</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="pratica_id"/><field name="recipient"/><field name="verified_receipt"/></list></field>
+  </record>
+  <record id="view_pec_form" model="ir.ui.view">
+    <field name="name">ct.richiesta.pec.form</field><field name="model">ct.richiesta.pec</field>
+    <field name="arch" type="xml">
+      <form><sheet>
+        <div class="alert alert-warning" role="alert" invisible="verified_receipt">Data di ricezione da verificare</div>
+        <group><group><field name="name"/><field name="pratica_id"/><field name="recipient"/><field name="message_id_ref"/></group>
+          <group><field name="sent_filename" invisible="1"/><field name="sent_file" filename="sent_filename"/>
+          <field name="receipt_date"/><field name="receipt_filename" invisible="1"/><field name="receipt_file" filename="receipt_filename"/><field name="verified_receipt"/></group></group>
+        <separator string="Richieste della PEC"/>
+        <field name="request_ids"/>
+      </sheet></form>
+    </field>
+  </record>
+  <record id="view_pratica_pec" model="ir.ui.view">
+    <field name="name">ct.pratica.pec.documentali</field><field name="model">ct.pratica</field>
+    <field name="inherit_id" ref="ct_pratiche.view_ct_pratica_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside"><notebook><page string="Richieste documentali" name="ct_documentali"><field name="ct_pec_request_ids"/></page></notebook></xpath>
+    </field>
+  </record>
+  <record id="action_requests" model="ir.actions.act_window">
+    <field name="name">Scadenze documentali</field><field name="path">ct-scadenze-documentali</field>
+    <field name="res_model">ct.richiesta.doc</field><field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_request_search"/>
+  </record>
+  <menuitem id="menu_requests" name="Scadenze documentali" parent="crm.crm_menu_root" action="action_requests" sequence="5" groups="base.group_system"/>
+</odoo>

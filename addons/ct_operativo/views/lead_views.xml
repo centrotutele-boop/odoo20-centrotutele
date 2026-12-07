@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_lead_form_ct" model="ir.ui.view">
+    <field name="name">crm.lead.form.ct</field><field name="model">crm.lead</field><field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_ct_apri_pratica" type="object" string="Crea cliente e apri pratica" class="btn-primary" invisible="ct_pratica_id"
+                groups="ct_team.group_ct_operatore,base.group_system"/>
+        <button name="action_ct_apri_pratica" type="object" string="Vai alla pratica" class="btn-secondary" invisible="not ct_pratica_id"
+                groups="ct_team.group_ct_operatore,base.group_system"/>
+      </xpath>
+      <xpath expr="//sheet/group" position="before">
+        <group name="ct_richiesta" string="Richiesta Centro Tutele">
+          <group><field name="ct_canale"/><field name="ct_service"/></group>
+          <group><field name="ct_pratica_id" groups="ct_team.group_ct_operatore,base.group_system"/><field name="ct_riferimento" groups="base.group_no_one"/></group>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_lead_list_ct" model="ir.ui.view">
+    <field name="name">crm.lead.list.ct</field><field name="model">crm.lead</field><field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='email_from']" position="before"><field name="ct_canale" optional="show"/><field name="ct_service" optional="show"/></xpath>
+    </field>
+  </record>
+  <record id="view_oppor_list_ct" model="ir.ui.view">
+    <field name="name">crm.lead.oppor.list.ct</field><field name="model">crm.lead</field><field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+    <field name="arch" type="xml">
+      <xpath expr="//list/field[1]" position="after"><field name="ct_canale" optional="show"/><field name="ct_service" optional="show"/></xpath>
+    </field>
+  </record>
+  <record id="view_lead_search_ct" model="ir.ui.view">
+    <field name="name">crm.lead.search.ct</field><field name="model">crm.lead</field><field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <field name="ct_service"/>
+        <filter name="ct_senza_pratica" string="Senza pratica" domain="[('ct_pratica_id','=',False)]"/>
+        <filter name="ct_per_canale" string="Canale" context="{'group_by':'ct_canale'}"/>
+        <filter name="ct_per_prodotto" string="Prodotto richiesto" context="{'group_by':'ct_service'}"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

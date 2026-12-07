@@ -1,0 +1,1 @@
+{'name':'Quadro pratiche Centro Tutele','version':'20.0.1.0.0','license':'LGPL-3','depends':['ct_richieste'],'data':['security/ir.access.csv','views/quadro.xml'],'application':True,'installable':True}

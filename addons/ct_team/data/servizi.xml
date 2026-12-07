@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="servizio_saldo_stralcio" model="ct.servizio"><field name="code">saldo_stralcio</field><field name="name">Saldo e Stralcio</field><field name="sequence">10</field></record>
+  <record id="servizio_esdebitazione" model="ct.servizio"><field name="code">esdebitazione</field><field name="name">Esdebitazione</field><field name="sequence">20</field></record>
+  <record id="servizio_opposizione_di" model="ct.servizio"><field name="code">opposizione_di</field><field name="name">Opposizione decreto ingiuntivo</field><field name="sequence">30</field></record>
+  <record id="servizio_opposizione_pign" model="ct.servizio"><field name="code">opposizione_pign</field><field name="name">Opposizione pignoramento</field><field name="sequence">40</field></record>
+  <record id="servizio_cartelle" model="ct.servizio"><field name="code">cartelle</field><field name="name">Cartelle</field><field name="sequence">50</field></record>
+  <record id="servizio_cqs_pp" model="ct.servizio"><field name="code">cqs_pp</field><field name="name">Verifica CQS &amp; PP</field><field name="sequence">60</field></record>
+  <record id="servizio_revolving" model="ct.servizio"><field name="code">revolving</field><field name="name">Carte revolving</field><field name="sequence">70</field></record>
+  <record id="servizio_luce" model="ct.servizio"><field name="code">luce</field><field name="name">Luce</field><field name="sequence">80</field></record>
+  <record id="servizio_gas" model="ct.servizio"><field name="code">gas</field><field name="name">Gas</field><field name="sequence">90</field></record>
+  <record id="servizio_tutela_legale" model="ct.servizio"><field name="code">tutela_legale</field><field name="name">Tutela Legale</field><field name="sequence">100</field></record>
+  <record id="servizio_spazio_auto" model="ct.servizio"><field name="code">spazio_auto</field><field name="name">Spazio Auto</field><field name="sequence">110</field></record>
+  <record id="team_saldo" model="ct.team"><field name="name">Saldo e Stralcio</field><field name="servizio_ids" eval="[Command.set([ref('servizio_saldo_stralcio')])]"/></record>
+  <record id="team_esdebitazione" model="ct.team"><field name="name">Esdebitazioni</field><field name="servizio_ids" eval="[Command.set([ref('servizio_esdebitazione')])]"/></record>
+  <record id="team_luce_gas" model="ct.team"><field name="name">Luce e Gas</field><field name="servizio_ids" eval="[Command.set([ref('servizio_luce'), ref('servizio_gas')])]"/></record>
+  <record id="team_legali" model="ct.team"><field name="name">Legali</field><field name="servizio_ids" eval="[Command.set([ref('servizio_opposizione_di'), ref('servizio_opposizione_pign'), ref('servizio_tutela_legale')])]"/></record>
+</odoo>

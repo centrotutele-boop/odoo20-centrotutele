@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_pratica_form_team" model="ir.ui.view">
+    <field name="name">ct.pratica.form.team</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_pratiche.view_ct_pratica_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[hasclass('oe_title')]" position="before">
+        <div class="text-muted fw-bold" invisible="not ct_code"><field name="ct_code" readonly="1"/></div>
+      </xpath>
+      <xpath expr="//field[@name='user_id']" position="after">
+        <field name="ct_date_open"/><field name="ct_date_close" invisible="not ct_date_close and stage not in ('chiusa_positiva','chiusa_negativa','annullata')"/>
+        <field name="ct_esito"/>
+        <field name="ct_value"/><field name="ct_fee" invisible="service == 'saldo_stralcio'"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_pratica_list_team" model="ir.ui.view">
+    <field name="name">ct.pratica.list.team</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_pratiche.view_ct_pratica_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//list/field[1]" position="before"><field name="ct_code"/></xpath>
+      <xpath expr="//field[@name='user_id']" position="after"><field name="ct_esito" optional="hide"/><field name="ct_date_open" optional="hide"/><field name="ct_date_close" optional="hide"/></xpath>
+    </field>
+  </record>
+  <record id="view_pratica_search_team" model="ir.ui.view">
+    <field name="name">ct.pratica.search.team</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_pratiche.view_ct_pratica_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='name']" position="before"><field name="ct_code"/></xpath>
+      <xpath expr="//filter[@name='aperte']" position="after">
+        <filter name="mie" string="Assegnate a me" domain="[('user_id','=',uid)]"/>
+        <filter name="per_esito" string="Per esito" context="{'group_by': 'ct_esito'}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_posizioni_team" model="ir.ui.view">
+    <field name="name">ct.pratica.quadro.list.team</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_quadro.view_posizioni"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='name']" position="before"><field name="ct_code"/></xpath></field>
+  </record>
+</odoo>

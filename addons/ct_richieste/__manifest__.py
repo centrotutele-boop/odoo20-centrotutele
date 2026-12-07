@@ -1,0 +1,1 @@
+{'name':'Centro Tutele — Scadenze documentali','version':'20.0.1.0.0','license':'LGPL-3','depends':['ct_crm_pratiche'],'data':['security/ir.access.csv','views/scadenze.xml','data/cron.xml'],'installable':True}

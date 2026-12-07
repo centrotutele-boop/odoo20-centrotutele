@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_clienti_root" name="Clienti" parent="ct_pratiche.menu_ct_root" sequence="0" groups="ct_team.group_ct_operatore,base.group_system"/>
+  <menuitem id="menu_clienti" name="Elenco clienti" parent="menu_clienti_root" action="action_clienti" sequence="1" groups="ct_team.group_ct_operatore,base.group_system"/>
+  <menuitem id="menu_nuova_anagrafica" name="Nuova anagrafica" parent="menu_clienti_root" action="ct_anagrafica_guidata.action_new_contact" sequence="2" groups="ct_team.group_ct_operatore,base.group_system"/>
+</odoo>

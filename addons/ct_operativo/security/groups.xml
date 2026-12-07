@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Gli operatori lavorano anche le richieste nel CRM (le proprie e quelle non ancora assegnate). -->
+  <record id="ct_team.group_ct_operatore" model="res.groups">
+    <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+  </record>
+  <!-- I responsabili vedono tutte le richieste. -->
+  <record id="ct_team.group_ct_responsabile" model="res.groups">
+    <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+  </record>
+</odoo>

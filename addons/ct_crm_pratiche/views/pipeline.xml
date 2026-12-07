@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_saldo_pipeline" model="ir.ui.view">
+        <field name="name">ct.pratica.pipeline.kanban</field>
+        <field name="model">ct.pratica</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage" records_draggable="false" group_create="false" group_edit="false" group_delete="false" quick_create="false" class="o_kanban_small_column">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div>Cliente: <field name="partner_id"/></div>
+                        <div>Assegnatario: <field name="user_id"/></div>
+                        <div t-if="record.reply_deadline.raw_value">Risposta entro: <field name="reply_deadline"/></div>
+                        <div t-if="record.payment_deadline.raw_value">Pagamento entro: <field name="payment_deadline"/></div>
+                    </t>
+                </templates>
+                <field name="reply_deadline"/><field name="payment_deadline"/>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_saldo_pipeline" model="ir.actions.act_window">
+        <field name="name">Pratiche Saldo e Stralcio</field>
+        <field name="path">ct-pipeline-saldo</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_id" ref="view_saldo_pipeline"/>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+        <field name="domain">[('service','=','saldo_stralcio')]</field>
+    </record>
+    <menuitem id="menu_saldo_pipeline" name="Pratiche Saldo e Stralcio" parent="crm.crm_menu_root" action="action_saldo_pipeline" sequence="4" groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_ct_pratiche" model="ir.ui.view">
+        <field name="name">res.partner.form.ct.pratiche</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_ct_pratiche" type="object" class="oe_stat_button" icon="fa-folder-open" groups="base.group_system">
+                    <field name="ct_pratica_count" widget="statinfo" string="Pratiche"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

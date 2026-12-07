@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_creditori" model="ir.ui.view">
+        <field name="name">res.partner.form.ct.creditori</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="ct_contatti.view_partner_anagrafica_ct"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='ct_company']" position="after">
+                <page name="ct_creditor_tab" string="Creditori e recupero" invisible="type != 'contact'" groups="base.group_user_regular,base.group_partner_manager,base.group_system">
+                    <group>
+                        <group string="Classificazione">
+                            <field name="ct_creditor_type"/>
+                            <field name="ct_is_recovery" invisible="not is_company"/>
+                        </group>
+                        <group string="Recapiti società di recupero" invisible="not ct_is_recovery">
+                            <field name="phone" widget="phone"/><field name="ct_mobile" widget="phone"/>
+                            <field name="ct_switchboard" widget="phone"/><field name="email" widget="email"/>
+                            <field name="ct_pec" widget="email"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="ct_creditor_type or ct_is_recovery">Scegli una categoria per rendere l’anagrafica visibile in Creditori oppure contrassegnala come società di recupero.</div>
+                    <field name="ct_creditor_link_ids" invisible="not ct_creditor_type and not ct_is_recovery">
+                        <list string="Referenti e incaricati">
+                            <field name="target_id"/><field name="role"/>
+                            <field name="target_phone" widget="phone" optional="show"/>
+                            <field name="target_mobile" widget="phone" optional="show"/>
+                            <field name="target_switchboard" widget="phone" optional="hide"/>
+                            <field name="target_email" widget="email" optional="show"/>
+                            <field name="target_pec" widget="email" optional="show"/>
+                            <field name="notes" optional="hide"/>
+                        </list>
+                        <form string="Referente o incaricato">
+                            <group>
+                                <field name="owner_id" invisible="1"/>
+                                <field name="role"/>
+                                <field name="target_id" options="{'no_create': True}" domain="[('type','=','contact'),('id','!=',owner_id),('is_company','=',role=='recuperatrice')] + ([('ct_is_recovery','=',True)] if role=='recuperatrice' else [])"/>
+                            </group>
+                            <group string="Recapiti dalla rubrica" invisible="not target_id">
+                                <group>
+                                    <field name="target_first_name" invisible="role=='recuperatrice'"/>
+                                    <field name="target_last_name" invisible="role=='recuperatrice'"/>
+                                    <field name="target_phone" widget="phone"/>
+                                    <field name="target_mobile" widget="phone"/>
+                                    <field name="target_switchboard" widget="phone" invisible="role!='recuperatrice'"/>
+                                </group>
+                                <group>
+                                    <field name="target_email" widget="email"/><field name="target_pec" widget="email"/>
+                                </group>
+                            </group>
+                            <group><field name="notes" placeholder="Nota interna relativa a questo collegamento"/></group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_filter_creditori" model="ir.ui.view">
+        <field name="name">res.partner.search.ct.creditori</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="ct_creditor_type"/>
+                <filter name="ct_group_creditor" string="Categoria creditore" context="{'group_by': 'ct_creditor_type'}" groups="base.group_user_regular,base.group_partner_manager,base.group_system"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_creditori" model="ir.actions.act_window">
+        <field name="name">Creditori</field><field name="path">ct-creditori</field>
+        <field name="res_model">res.partner</field><field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter"/>
+        <field name="domain">[('ct_creditor_type','!=',False),('type','=','contact')]</field>
+        <field name="context">{'default_type':'contact','default_ct_contact_kind':'azienda','default_ct_creditor_type':'aziende','search_default_ct_group_creditor':1}</field>
+    </record>
+    <record id="action_recuperatrici" model="ir.actions.act_window">
+        <field name="name">Società di recupero</field><field name="path">ct-recupero-crediti</field>
+        <field name="res_model">res.partner</field><field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter"/>
+        <field name="domain">[('ct_is_recovery','=',True),('is_company','=',True),('type','=','contact')]</field>
+        <field name="context">{'default_type':'contact','default_ct_contact_kind':'azienda','default_ct_is_recovery':True}</field>
+    </record>
+    <menuitem id="menu_creditori" name="Creditori" parent="contacts.menu_contacts" action="action_creditori" sequence="5" groups="base.group_user_regular,base.group_partner_manager,base.group_system"/>
+    <menuitem id="menu_recuperatrici" name="Società di recupero" parent="contacts.menu_contacts" action="action_recuperatrici" sequence="6" groups="base.group_user_regular,base.group_partner_manager,base.group_system"/>
+</odoo>

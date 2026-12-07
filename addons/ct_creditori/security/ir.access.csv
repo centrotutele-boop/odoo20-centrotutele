@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ct_creditor_manager,CT collegamenti creditori gestore contatti,ct.creditor.link,base.group_partner_manager,crud,
+access_ct_creditor_admin,CT collegamenti creditori amministratore,ct.creditor.link,base.group_system,crud,
+access_ct_creditor_reader,CT collegamenti creditori lettura interna,ct.creditor.link,base.group_user_regular,r,
+access_ct_creditor_company,CT collegamenti creditori aziende consentite,ct.creditor.link,,crud,"['&', '|', '|', ('owner_id.partner_share', '=', False), ('owner_id.company_id', 'parent_of', company_ids), ('owner_id.company_id', '=', False), '|', '|', ('target_id.partner_share', '=', False), ('target_id.company_id', 'parent_of', company_ids), ('target_id.company_id', '=', False)]"

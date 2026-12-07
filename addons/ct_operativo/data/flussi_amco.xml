@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="passo_di_screening_amco" model="ct.flusso.passo">
+    <field name="service">opposizione_di</field><field name="phase">Analisi decreto e verifica termini</field><field name="sequence">35</field>
+    <field name="name">Screening clausole abusive compilato (CGUE C-667/24)</field><field name="required" eval="True"/>
+    <field name="description">Compilare la sezione Screening clausole abusive nella scheda Dati prodotto. Indicazione di lavoro: la valutazione spetta al professionista sui documenti (decreto, contratto, atti).</field>
+  </record>
+  <record id="passo_pign_screening_amco" model="ct.flusso.passo">
+    <field name="service">opposizione_pign</field><field name="phase">Analisi atto e verifica termini</field><field name="sequence">35</field>
+    <field name="name">Titolo esecutivo verificato e screening clausole abusive compilato</field><field name="required" eval="True"/>
+    <field name="description">Se il titolo è un decreto ingiuntivo, compilare la sezione Screening clausole abusive nella scheda Dati prodotto.</field>
+  </record>
+  <record id="passo_pign_sospensione" model="ct.flusso.passo">
+    <field name="service">opposizione_pign</field><field name="phase">Analisi atto e verifica termini</field><field name="sequence">36</field>
+    <field name="name">Valutata la richiesta di sospensione dell'esecuzione</field><field name="required" eval="True"/>
+    <field name="description">Pregiudizio grave e irreparabile, ad esempio la vendita della casa familiare (App. Venezia, ord. 17/11/2026, R.G. 1970/2026). Decide il professionista.</field>
+  </record>
+</odoo>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="quadro" model="ct.quadro"><field name="name">Quadro pratiche</field></record>
+  <record id="view_quadro" model="ir.ui.view">
+    <field name="name">ct.quadro.form</field><field name="model">ct.quadro</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <h1>Quadro pratiche</h1>
+          <div class="oe_button_box" name="button_box">
+            <button type="object" name="action_tutte" class="oe_stat_button" icon="fa-folder-open"><field name="all_count" widget="statinfo" string="Tutte le pratiche"/></button>
+            <button type="object" name="action_fasi" class="oe_stat_button" icon="fa-columns"><field name="open_count" widget="statinfo" string="In lavorazione"/></button>
+            <button type="object" name="action_scadute" class="oe_stat_button" icon="fa-exclamation-triangle"><field name="overdue_count" widget="statinfo" string="Attività scadute"/></button>
+            <button type="object" name="action_prossime" class="oe_stat_button" icon="fa-calendar"><field name="upcoming_count" widget="statinfo" string="Oggi e prossimi 7 giorni"/></button>
+            <button type="object" name="action_creditore_mancante" class="oe_stat_button" icon="fa-question-circle"><field name="missing_creditor_count" widget="statinfo" string="Aperte senza creditore"/></button>
+          </div>
+          <group>
+            <group string="Pratiche aperte per fase"><field name="summary" nolabel="1" colspan="2"/><button type="object" name="action_fasi" string="Apri dettaglio per fase" class="btn-secondary"/></group>
+            <group string="Posizioni per creditore"><div colspan="2">Confronta le pratiche aperte dello stesso creditore per valutare quali trattare insieme. Nessun accordo o invio viene generato da questa vista.</div><button type="object" name="action_creditori" string="Apri dettaglio per creditore" class="btn-primary"/></group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_posizioni" model="ir.ui.view">
+    <field name="name">ct.pratica.quadro.list</field><field name="model">ct.pratica</field><field name="priority" eval="90"/>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" default_order="creditor_id,stage,id desc">
+        <field name="name"/><field name="partner_id"/><field name="creditor_id"/><field name="stage" widget="badge"/>
+        <field name="contract_ref" optional="show"/><field name="user_id" optional="show"/><field name="currency_id" column_invisible="1"/>
+        <field name="debt_amount" optional="show"/><field name="offered_amount" optional="show"/><field name="agreed_amount" optional="show"/>
+        <field name="reply_deadline" optional="hide"/><field name="payment_deadline" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_posizioni_search" model="ir.ui.view">
+    <field name="name">ct.pratica.quadro.search</field><field name="model">ct.pratica</field><field name="priority" eval="90"/>
+    <field name="arch" type="xml"><search>
+      <field name="name"/><field name="partner_id"/><field name="creditor_id"/><field name="user_id"/><field name="contract_ref"/>
+      <filter name="aperte" string="In lavorazione" domain="[('stage','not in',['chiusa_positiva','chiusa_negativa','annullata'])]"/>
+      <filter name="senza_creditore" string="Senza creditore" domain="[('creditor_id','=',False)]"/>
+      <filter name="per_creditore" string="Creditore" context="{'group_by':'creditor_id'}"/>
+      <filter name="per_fase" string="Fase" context="{'group_by':'stage'}"/>
+      <filter name="per_assegnatario" string="Assegnatario" context="{'group_by':'user_id'}"/>
+    </search></field>
+  </record>
+  <record id="view_agenda" model="ir.ui.view">
+    <field name="name">mail.activity.quadro.list</field><field name="model">mail.activity</field><field name="priority" eval="90"/>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" default_order="date_deadline asc,id asc" decoration-danger="date_deadline &lt; current_date">
+      <field name="date_deadline"/><field name="summary"/><field name="activity_type_id"/><field name="ct_dashboard_case_id"/><field name="user_id"/>
+      <button type="object" name="action_ct_dashboard_case" string="Apri pratica" icon="fa-external-link" invisible="not ct_dashboard_case_id"/>
+    </list></field>
+  </record>
+  <record id="action_quadro" model="ir.actions.act_window">
+    <field name="name">Quadro pratiche</field><field name="path">ct-quadro-pratiche</field><field name="res_model">ct.quadro</field><field name="view_mode">form</field><field name="view_id" ref="view_quadro"/><field name="res_id" ref="quadro"/>
+  </record>
+  <record id="action_posizioni" model="ir.actions.act_window">
+    <field name="name">Posizioni</field><field name="path">ct-posizioni</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field><field name="view_id" ref="view_posizioni"/><field name="search_view_id" ref="view_posizioni_search"/>
+  </record>
+  <record id="action_agenda" model="ir.actions.act_window">
+    <field name="name">Agenda pratiche</field><field name="path">ct-agenda-pratiche</field><field name="res_model">mail.activity</field><field name="view_mode">list</field><field name="view_id" ref="view_agenda"/>
+    <field name="domain">[('res_model','in',['ct.pratica','ct.richiesta.doc']),('active','=',True)]</field>
+  </record>
+  <menuitem id="menu_quadro_root" name="Quadro pratiche" sequence="26" action="action_quadro" groups="base.group_system"/>
+  <menuitem id="menu_riepilogo" name="Riepilogo" parent="menu_quadro_root" action="action_quadro" sequence="1" groups="base.group_system"/>
+  <menuitem id="menu_posizioni" name="Tutte le posizioni" parent="menu_quadro_root" action="action_posizioni" sequence="5" groups="base.group_system"/>
+  <menuitem id="menu_agenda" name="Agenda" parent="menu_quadro_root" action="action_agenda" sequence="10" groups="base.group_system"/>
+</odoo>

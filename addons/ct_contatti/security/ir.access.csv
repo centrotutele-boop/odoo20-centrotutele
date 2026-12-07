@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ct_rel_manager,CT relazioni gestore contatti,ct.contatto.relazione,base.group_partner_manager,crud,
+access_ct_rel_admin,CT relazioni amministratore,ct.contatto.relazione,base.group_system,crud,
+access_ct_rel_reader,CT relazioni utente interno,ct.contatto.relazione,base.group_user_regular,r,
+access_ct_rel_company,CT relazioni aziende consentite,ct.contatto.relazione,,crud,"['&', '|', '|', ('partner_id.partner_share', '=', False), ('partner_id.company_id', 'parent_of', company_ids), ('partner_id.company_id', '=', False), '|', '|', ('related_partner_id.partner_share', '=', False), ('related_partner_id.company_id', 'parent_of', company_ids), ('related_partner_id.company_id', '=', False)]"

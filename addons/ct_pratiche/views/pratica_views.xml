@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ct_pratica_list" model="ir.ui.view">
+        <field name="name">ct.pratica.list</field>
+        <field name="model">ct.pratica</field>
+        <field name="arch" type="xml">
+            <list string="Pratiche Centro Tutele">
+                <field name="name"/><field name="partner_id"/><field name="creditor_id"/>
+                <field name="stage"/><field name="user_id" optional="show"/>
+                <field name="reply_deadline" optional="show"/><field name="payment_deadline" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ct_pratica_form" model="ir.ui.view">
+        <field name="name">ct.pratica.form</field>
+        <field name="model">ct.pratica</field>
+        <field name="arch" type="xml">
+            <form string="Pratica Centro Tutele">
+                <header><field name="stage" widget="statusbar" options="{'clickable': true}"/></header>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Titolo della pratica"/></h1></div>
+                    <group>
+                        <group><field name="partner_id"/><field name="creditor_id" domain="[('id','!=',partner_id)]"/><field name="contract_ref"/></group>
+                        <group><field name="service" readonly="1"/><field name="user_id"/><field name="currency_id" options="{'no_create': true}"/></group>
+                    </group>
+                    <group>
+                        <group string="Trattativa e accordo">
+                            <field name="debt_amount"/><field name="offered_amount"/><field name="agreed_amount"/>
+                            <field name="payment_mode"/><field name="installment_count" invisible="payment_mode != 'rateale'"/>
+                        </group>
+                        <group string="Documenti e scadenze">
+                            <field name="proposal_date"/><field name="reply_deadline"/><field name="payment_deadline"/><field name="release_received"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_ct_pratica_search" model="ir.ui.view">
+        <field name="name">ct.pratica.search</field>
+        <field name="model">ct.pratica</field>
+        <field name="arch" type="xml">
+            <search string="Cerca pratiche">
+                <field name="name"/><field name="partner_id"/><field name="creditor_id"/><field name="user_id"/>
+                <filter name="aperte" string="Aperte" domain="[('stage','not in',['chiusa_positiva','chiusa_negativa','annullata'])]"/>
+                <filter name="per_fase" string="Per fase" context="{'group_by': 'stage'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_ct_pratiche" model="ir.actions.act_window">
+        <field name="name">Saldo e Stralcio</field><field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field><field name="domain">[('service','=','saldo_stralcio')]</field>
+        <field name="search_view_id" ref="view_ct_pratica_search"/>
+    </record>
+    <menuitem id="menu_ct_root" name="Pratiche Centro Tutele" sequence="25" groups="base.group_system" action="action_ct_pratiche" web_icon="ct_pratiche,static/description/icon.svg"/>
+    <menuitem id="menu_ct_saldo" name="Saldo e Stralcio" parent="menu_ct_root" action="action_ct_pratiche" sequence="10" groups="base.group_system"/>
+</odoo>

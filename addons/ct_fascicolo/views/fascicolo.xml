@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pratica_fascicolo" model="ir.ui.view">
+        <field name="name">ct.pratica.form.fascicolo</field>
+        <field name="model">ct.pratica</field>
+        <field name="inherit_id" ref="ct_pratiche.view_ct_pratica_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page name="ct_fascicolo" string="Fascicolo documenti">
+                        <group>
+                            <field name="ct_delega_name" invisible="1"/>
+                            <field name="ct_delega" filename="ct_delega_name"/>
+                            <field name="ct_identita_name" invisible="1"/>
+                            <field name="ct_identita" filename="ct_identita_name"/>
+                            <field name="ct_tessera_name" invisible="1"/>
+                            <field name="ct_tessera" filename="ct_tessera_name"/>
+                        </group>
+                        <div class="text-muted">Per altri file o per conservare più versioni, usa la graffetta nel chatter.</div>
+                    </page>
+                    <page name="ct_note" string="Note interne">
+                        <field name="ct_note_interne" nolabel="1" placeholder="Appunti, esito chiamate e prossimi passi. Queste note non vengono pubblicate nel chatter."/>
+                    </page>
+                </notebook>
+            </xpath>
+            <xpath expr="//chatter" position="attributes">
+                <attribute name="open_attachments">True</attribute>
+                <attribute name="reload_on_attachment">True</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

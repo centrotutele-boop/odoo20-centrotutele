@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_nuova_pratica_form" model="ir.ui.view">
+    <field name="name">ct.nuova.pratica.form</field><field name="model">ct.nuova.pratica</field>
+    <field name="arch" type="xml">
+      <form string="Nuova pratica">
+        <group>
+          <field name="partner_id"/>
+          <field name="service" widget="radio"/>
+          <field name="with_counterpart" invisible="1"/>
+          <field name="creditor_id" invisible="not with_counterpart" options="{'no_quick_create': True}"
+                 context="{'default_ct_contact_kind': 'azienda', 'form_view_ref': 'ct_anagrafica_guidata.view_new_contact'}"/>
+          <field name="title" placeholder="Facoltativo"/>
+          <field name="user_id" options="{'no_create': True}"/>
+        </group>
+        <div class="alert alert-info" role="alert" invisible="not existing">
+          Questo cliente ha già pratiche aperte dello stesso tipo: <field name="existing" readonly="1" class="d-inline"/>
+        </div>
+        <div class="alert alert-warning" role="alert" invisible="not missing">
+          <strong>Anagrafica incompleta.</strong> Mancano: <field name="missing" readonly="1" class="d-inline"/>
+          <div class="mt-2"><field name="accept_missing" class="d-inline"/> <label for="accept_missing" class="d-inline"/></div>
+        </div>
+        <footer>
+          <button name="action_create" type="object" string="Apri la pratica" class="btn-primary"/>
+          <button string="Annulla" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

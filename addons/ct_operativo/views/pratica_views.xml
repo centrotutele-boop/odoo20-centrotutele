@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_pratica_form_amco" model="ir.ui.view">
+    <field name="name">ct.pratica.form.amco</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_flussi.view_pratica_form_flusso"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='ct_flusso']" position="after">
+        <page name="ct_amco" string="Screening clausole abusive" invisible="service not in ('opposizione_di', 'opposizione_pign')">
+          <div class="alert alert-light border small" role="note">
+            Schema di lavoro dal file di conoscenza Centro Tutele (19/11/2026): ordinanza CGUE C-667/24 “AMCO” e Corte d’Appello di Venezia,
+            ord. 17/11/2026, R.G. 1970/2026. È un’indicazione per l’operatore, non una valutazione legale: decide il professionista (OCC o avvocato)
+            sui documenti (decreto, contratto, precetto, atti di opposizione). Fonti da verificare su EUR-Lex e Normattiva.
+          </div>
+          <group>
+            <group string="Decreto ingiuntivo">
+              <field name="ct_amco_di"/><field name="ct_amco_giudizio"/><field name="ct_amco_controllo"/><field name="ct_amco_consumatore"/>
+            </group>
+            <group string="Esecuzione">
+              <field name="ct_amco_esecuzione"/><field name="ct_amco_casa" invisible="not ct_amco_esecuzione"/>
+            </group>
+          </group>
+          <div class="alert alert-warning" role="status" invisible="ct_amco_esito != 'da_valutare'">
+            <strong>Possibile verifica delle clausole abusive.</strong> In base alle risposte, la linea dell’ordinanza CGUE C-667/24
+            (controllo sulle clausole anche dopo un decreto opposto per altri motivi o divenuto definitivo, opposizione tardiva) è da valutare con un professionista.
+          </div>
+          <div class="alert alert-info" role="status" invisible="ct_amco_esito != 'non_pertinente'">In base alle risposte la linea non sembra pertinente.</div>
+          <div class="alert alert-warning" role="status" invisible="not ct_amco_sospensione">
+            <strong>Valutare la richiesta di sospensione dell’esecuzione:</strong> la vendita della casa familiare è stata considerata pregiudizio grave e irreparabile (App. Venezia, ord. 17/11/2026).
+          </div>
+          <field name="ct_amco_esito" invisible="1"/><field name="ct_amco_sospensione" invisible="1"/>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_pratica_list_amco" model="ir.ui.view">
+    <field name="name">ct.pratica.list.amco</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_pratiche.view_ct_pratica_list"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='user_id']" position="after"><field name="ct_amco_esito" optional="hide"/></xpath></field>
+  </record>
+  <record id="view_pratica_search_amco" model="ir.ui.view">
+    <field name="name">ct.pratica.search.amco</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_pratiche.view_ct_pratica_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <filter name="amco_da_valutare" string="Clausole abusive da valutare" domain="[('ct_amco_esito','=','da_valutare')]"/>
+        <filter name="amco_sospensione" string="Sospensione da valutare" domain="[('ct_amco_sospensione','=',True)]"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

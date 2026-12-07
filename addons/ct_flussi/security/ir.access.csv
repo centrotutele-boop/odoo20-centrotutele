@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_flusso_user,Modelli dei flussi lettura,ct.flusso.passo,base.group_user,r,
+access_flusso_admin,Modelli dei flussi amministratore,ct.flusso.passo,base.group_system,crud,
+access_passo_read,Passi delle pratiche visibili,ct.pratica.passo,ct_team.group_ct_operatore,r,"[('pratica_id', 'access', 'read')]"
+access_passo_write,Passi delle pratiche modificabili,ct.pratica.passo,ct_team.group_ct_operatore,u,"[('pratica_id', 'access', 'write')]"
+access_passo_admin,Passi amministratore,ct.pratica.passo,base.group_system,crud,
+access_promemoria_admin,Promemoria scadenze amministratore,ct.pratica.promemoria,base.group_system,crud,

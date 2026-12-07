@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_prodotti_form" model="ir.ui.view">
+        <field name="name">view_prodotti_form</field>
+        <field name="model">ct.pratica</field>
+        <field name="inherit_id" ref="ct_fascicolo.view_pratica_fascicolo" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='service']" position="attributes">
+                <attribute name="readonly">id</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='stage']" position="attributes">
+                <attribute name="invisible">service != 'saldo_stralcio'</attribute>
+            </xpath>
+            <xpath expr="//group[./group/field[@name='debt_amount']]" position="attributes">
+                <attribute name="invisible">service != 'saldo_stralcio'</attribute>
+            </xpath>
+            <xpath expr="//page[@name='ct_fascicolo']" position="before">
+                <page name="ct_dati_esdebitazione" string="Dati prodotto" invisible="service != 'esdebitazione'">
+                    <group>
+                        <field name="ct_phase_esdebitazione" required="1" />
+                        <field name="ct_xav_esdebitazione_procedura" />
+                        <field name="ct_xav_esdebitazione_occ" />
+                        <field name="ct_xav_esdebitazione_gestore" />
+                        <field name="ct_xav_esdebitazione_n_occ" />
+                        <field name="ct_xav_esdebitazione_tribunale" />
+                        <field name="ct_xav_esdebitazione_rg" />
+                        <field name="ct_xav_esdebitazione_giudice" />
+                        <field name="ct_xav_esdebitazione_debito_totale" />
+                        <field name="ct_xav_esdebitazione_n_creditori" />
+                        <field name="ct_xav_esdebitazione_elenco_creditori_uno_per_riga_creditore" />
+                        <field name="ct_xav_esdebitazione_data_deposito" />
+                        <field name="ct_xav_esdebitazione_udienza" />
+                        <field name="ct_xav_esdebitazione_scadenza_integrazioni" />
+                        <field name="ct_xav_esdebitazione_gratuito_patrocinio" />
+                        <field name="ct_xav_esdebitazione_tipo_debitore" />
+                        <field name="ct_xav_esdebitazione_stato_civile_regime_patrimoniale" />
+                        <field name="ct_xav_esdebitazione_componenti_nucleo_familiare" />
+                        <field name="ct_xav_esdebitazione_isee" />
+                        <field name="ct_xav_esdebitazione_reddito_netto_mensile_nucleo" />
+                        <field name="ct_xav_esdebitazione_spese_di_sostentamento_mensili" />
+                        <field name="ct_xav_esdebitazione_totale_attivo_stimato" />
+                        <field name="ct_xav_esdebitazione_debiti_privilegiati_ipotecari" />
+                        <field name="ct_xav_esdebitazione_debiti_chirografari" />
+                        <field name="ct_xav_esdebitazione_debiti_fiscali_e_contributivi_ader_inps" />
+                        <field name="ct_xav_esdebitazione_proposta_ai_creditori_soddisfo" />
+                        <field name="ct_xav_esdebitazione_durata_piano_mesi" />
+                        <field name="ct_xav_esdebitazione_rata_mensile_piano" />
+                        <field name="ct_xav_esdebitazione_mandato_e_privacy_firmati" />
+                        <field name="ct_xav_esdebitazione_centrale_rischi_banca_d_italia_acquisita" />
+                        <field name="ct_xav_esdebitazione_visure_crif_experian_ctc_acquisite" />
+                        <field name="ct_xav_esdebitazione_estratto_di_ruolo_ader_acquisito" />
+                        <field name="ct_xav_esdebitazione_cassetto_fiscale_inps_acquisiti" />
+                        <field name="ct_xav_esdebitazione_precisazioni_del_credito_ricevute_tutte" />
+                        <field name="ct_xav_esdebitazione_dichiarazioni_redditi_ultimi_3_anni" />
+                        <field name="ct_xav_esdebitazione_buste_paga_cedolini_pensione" />
+                        <field name="ct_xav_esdebitazione_visure_catastali_ipotecarie_e_pra" />
+                        <field name="ct_xav_esdebitazione_estratti_conto_ultimi_12_mesi" />
+                        <field name="ct_xav_esdebitazione_atti_dispositivi_ultimi_5_anni_verificat" />
+                        <field name="ct_xav_esdebitazione_precedenti_esdebitazioni_procedure" />
+                        <field name="ct_xav_esdebitazione_note_analisi_meritevolezza" />
+                    </group>
+                </page>
+                <page name="ct_dati_opposizione_di" string="Dati prodotto" invisible="service != 'opposizione_di'">
+                    <group>
+                        <field name="ct_phase_opposizione_di" required="1" />
+                        <field name="ct_xav_opposizione_di_ufficio" />
+                        <field name="ct_xav_opposizione_di_n_decreto" />
+                        <field name="ct_xav_opposizione_di_ricorrente" />
+                        <field name="ct_xav_opposizione_di_importo_ingiunto" />
+                        <field name="ct_xav_opposizione_di_provvisoria_esecuzione" />
+                        <field name="ct_xav_opposizione_di_data_notifica" />
+                        <field name="ct_xav_opposizione_di_termine_opposizione" />
+                        <field name="ct_xav_opposizione_di_avvocato" />
+                        <field name="ct_xav_opposizione_di_rg" />
+                        <field name="ct_xav_opposizione_di_prima_udienza" />
+                        <field name="ct_xav_opposizione_di_mediazione" />
+                    </group>
+                </page>
+                <page name="ct_dati_opposizione_pign" string="Dati prodotto" invisible="service != 'opposizione_pign'">
+                    <group>
+                        <field name="ct_phase_opposizione_pign" required="1" />
+                        <field name="ct_xav_opposizione_pign_tipo_pign" />
+                        <field name="ct_xav_opposizione_pign_creditore" />
+                        <field name="ct_xav_opposizione_pign_terzo" />
+                        <field name="ct_xav_opposizione_pign_importo_precetto" />
+                        <field name="ct_xav_opposizione_pign_data_notifica" />
+                        <field name="ct_xav_opposizione_pign_tipo_opposizione" />
+                        <field name="ct_xav_opposizione_pign_termine_opposizione" />
+                        <field name="ct_xav_opposizione_pign_tribunale" />
+                        <field name="ct_xav_opposizione_pign_rge" />
+                        <field name="ct_xav_opposizione_pign_udienza" />
+                        <field name="ct_xav_opposizione_pign_avvocato" />
+                    </group>
+                </page>
+                <page name="ct_dati_cartelle" string="Dati prodotto" invisible="service != 'cartelle'">
+                    <group>
+                        <field name="ct_phase_cartelle" required="1" />
+                        <field name="ct_xav_cartelle_ente" />
+                        <field name="ct_xav_cartelle_n_cartelle" />
+                        <field name="ct_xav_cartelle_importo_totale" />
+                        <field name="ct_xav_cartelle_intervento" />
+                        <field name="ct_xav_cartelle_data_notifica" />
+                        <field name="ct_xav_cartelle_n_rate" />
+                        <field name="ct_xav_cartelle_importo_rata" />
+                        <field name="ct_xav_cartelle_scadenza_rata" />
+                        <field name="ct_xav_cartelle_termine_ricorso" />
+                    </group>
+                </page>
+                <page name="ct_dati_cqs_pp" string="Dati prodotto" invisible="service != 'cqs_pp'">
+                    <group>
+                        <field name="ct_phase_cqs_pp" required="1" />
+                        <field name="ct_xav_cqs_pp_tipo_fin" />
+                        <field name="ct_xav_cqs_pp_finanziaria" />
+                        <field name="ct_xav_cqs_pp_n_contratto" />
+                        <field name="ct_xav_cqs_pp_data_stipula" />
+                        <field name="ct_xav_cqs_pp_montante" />
+                        <field name="ct_xav_cqs_pp_rata" />
+                        <field name="ct_xav_cqs_pp_durata" />
+                        <field name="ct_xav_cqs_pp_tan" />
+                        <field name="ct_xav_cqs_pp_taeg" />
+                        <field name="ct_xav_cqs_pp_estinto" />
+                        <field name="ct_xav_cqs_pp_data_estinzione" />
+                        <field name="ct_xav_cqs_pp_rimborso_richiesto" />
+                        <field name="ct_xav_cqs_pp_data_reclamo" />
+                        <field name="ct_xav_cqs_pp_scadenza_riscontro" />
+                    </group>
+                </page>
+                <page name="ct_dati_revolving" string="Dati prodotto" invisible="service != 'revolving'">
+                    <group>
+                        <field name="ct_phase_revolving" required="1" />
+                        <field name="ct_xav_revolving_emittente" />
+                        <field name="ct_xav_revolving_ultime_cifre" />
+                        <field name="ct_xav_revolving_data_contratto" />
+                        <field name="ct_xav_revolving_fido" />
+                        <field name="ct_xav_revolving_saldo" />
+                        <field name="ct_xav_revolving_tan" />
+                        <field name="ct_xav_revolving_taeg" />
+                        <field name="ct_xav_revolving_verifica_usura" />
+                        <field name="ct_xav_revolving_data_reclamo" />
+                        <field name="ct_xav_revolving_scadenza_riscontro" />
+                        <field name="ct_xav_revolving_importo_richiesto" />
+                    </group>
+                </page>
+                <page name="ct_dati_luce" string="Dati prodotto" invisible="service != 'luce'">
+                    <group>
+                        <field name="ct_phase_luce" required="1" />
+                        <field name="ct_xav_luce_pod" />
+                        <field name="ct_xav_luce_fornitore_attuale" />
+                        <field name="ct_xav_luce_uso" />
+                        <field name="ct_xav_luce_potenza" />
+                        <field name="ct_xav_luce_consumo" />
+                        <field name="ct_xav_luce_spesa_annua" />
+                        <field name="ct_xav_luce_nuovo_fornitore" />
+                        <field name="ct_xav_luce_offerta" />
+                        <field name="ct_xav_luce_data_firma" />
+                        <field name="ct_xav_luce_data_attivazione" />
+                        <field name="ct_xav_luce_scadenza_offerta" />
+                    </group>
+                </page>
+                <page name="ct_dati_gas" string="Dati prodotto" invisible="service != 'gas'">
+                    <group>
+                        <field name="ct_phase_gas" required="1" />
+                        <field name="ct_xav_gas_pdr" />
+                        <field name="ct_xav_gas_fornitore_attuale" />
+                        <field name="ct_xav_gas_uso" />
+                        <field name="ct_xav_gas_consumo" />
+                        <field name="ct_xav_gas_spesa_annua" />
+                        <field name="ct_xav_gas_nuovo_fornitore" />
+                        <field name="ct_xav_gas_offerta" />
+                        <field name="ct_xav_gas_data_firma" />
+                        <field name="ct_xav_gas_data_attivazione" />
+                        <field name="ct_xav_gas_scadenza_offerta" />
+                    </group>
+                </page>
+                <page name="ct_dati_tutela_legale" string="Dati prodotto" invisible="service != 'tutela_legale'">
+                    <group>
+                        <field name="ct_phase_tutela_legale" required="1" />
+                    </group>
+                </page>
+                <page name="ct_dati_spazio_auto" string="Dati prodotto" invisible="service != 'spazio_auto'">
+                    <group>
+                        <field name="ct_phase_spazio_auto" required="1" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_prodotti_list" model="ir.ui.view">
+        <field name="name">view_prodotti_list</field>
+        <field name="model">ct.pratica</field>
+        <field name="inherit_id" ref="ct_pratiche.view_ct_pratica_list" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage']" position="replace">
+                <field name="service" optional="show" />
+                <field name="ct_display_phase" />
+            </xpath>
+        </field>
+    </record>
+    <record id="view_prodotti_search" model="ir.ui.view">
+        <field name="name">view_prodotti_search</field>
+        <field name="model">ct.pratica</field>
+        <field name="inherit_id" ref="ct_pratiche.view_ct_pratica_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="service" />
+                <filter name="ct_by_service" string="Per prodotto" context="{'group_by': 'service'}" />
+            </xpath>
+        </field>
+    </record>
+    <record id="action_esdebitazione" model="ir.actions.act_window">
+        <field name="name">Esdebitazione</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'esdebitazione')]</field>
+        <field name="context">{'default_service': 'esdebitazione'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_esdebitazione" name="Esdebitazione" parent="ct_pratiche.menu_ct_root" action="action_esdebitazione" sequence="2" groups="base.group_system" />
+    <record id="action_opposizione_di" model="ir.actions.act_window">
+        <field name="name">Opposizione decreto ingiuntivo</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'opposizione_di')]</field>
+        <field name="context">{'default_service': 'opposizione_di'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_opposizione_di" name="Opposizione decreto ingiuntivo" parent="ct_pratiche.menu_ct_root" action="action_opposizione_di" sequence="3" groups="base.group_system" />
+    <record id="action_opposizione_pign" model="ir.actions.act_window">
+        <field name="name">Opposizione pignoramento</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'opposizione_pign')]</field>
+        <field name="context">{'default_service': 'opposizione_pign'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_opposizione_pign" name="Opposizione pignoramento" parent="ct_pratiche.menu_ct_root" action="action_opposizione_pign" sequence="4" groups="base.group_system" />
+    <record id="action_cartelle" model="ir.actions.act_window">
+        <field name="name">Cartelle</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'cartelle')]</field>
+        <field name="context">{'default_service': 'cartelle'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_cartelle" name="Cartelle" parent="ct_pratiche.menu_ct_root" action="action_cartelle" sequence="5" groups="base.group_system" />
+    <record id="action_cqs_pp" model="ir.actions.act_window">
+        <field name="name">Verifica CQS &amp; PP</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'cqs_pp')]</field>
+        <field name="context">{'default_service': 'cqs_pp'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_cqs_pp" name="Verifica CQS &amp; PP" parent="ct_pratiche.menu_ct_root" action="action_cqs_pp" sequence="6" groups="base.group_system" />
+    <record id="action_revolving" model="ir.actions.act_window">
+        <field name="name">Carte revolving</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'revolving')]</field>
+        <field name="context">{'default_service': 'revolving'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_revolving" name="Carte revolving" parent="ct_pratiche.menu_ct_root" action="action_revolving" sequence="7" groups="base.group_system" />
+    <record id="action_luce" model="ir.actions.act_window">
+        <field name="name">Luce</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'luce')]</field>
+        <field name="context">{'default_service': 'luce'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_luce" name="Luce" parent="ct_pratiche.menu_ct_root" action="action_luce" sequence="8" groups="base.group_system" />
+    <record id="action_gas" model="ir.actions.act_window">
+        <field name="name">Gas</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'gas')]</field>
+        <field name="context">{'default_service': 'gas'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_gas" name="Gas" parent="ct_pratiche.menu_ct_root" action="action_gas" sequence="9" groups="base.group_system" />
+    <record id="action_tutela_legale" model="ir.actions.act_window">
+        <field name="name">Tutela Legale</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'tutela_legale')]</field>
+        <field name="context">{'default_service': 'tutela_legale'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_tutela_legale" name="Tutela Legale" parent="ct_pratiche.menu_ct_root" action="action_tutela_legale" sequence="10" groups="base.group_system" />
+    <record id="action_spazio_auto" model="ir.actions.act_window">
+        <field name="name">SPAZIO AUTO</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', '=', 'spazio_auto')]</field>
+        <field name="context">{'default_service': 'spazio_auto'}</field>
+        <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search" />
+    </record>
+    <menuitem id="menu_spazio_auto" name="SPAZIO AUTO" parent="ct_pratiche.menu_ct_root" action="action_spazio_auto" sequence="11" groups="base.group_system" />
+    <record id="action_tutte" model="ir.actions.act_window">
+        <field name="name">Tutte le pratiche</field>
+        <field name="res_model">ct.pratica</field>
+        <field name="view_mode">list,form</field>
+        <field name="path">ct-tutte-pratiche</field>
+    </record>
+    <menuitem id="menu_tutte" name="Tutte le pratiche" parent="ct_pratiche.menu_ct_root" action="action_tutte" sequence="1" groups="base.group_system" />
+</odoo>

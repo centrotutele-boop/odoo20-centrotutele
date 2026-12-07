@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="seq_saldo_stralcio" model="ir.sequence">
+    <field name="name">Numero pratica Saldo e Stralcio</field><field name="code">ct.pratica.saldo_stralcio</field>
+    <field name="prefix">SAL-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_esdebitazione" model="ir.sequence">
+    <field name="name">Numero pratica Esdebitazione</field><field name="code">ct.pratica.esdebitazione</field>
+    <field name="prefix">ESD-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_opposizione_di" model="ir.sequence">
+    <field name="name">Numero pratica Opposizione decreto ingiuntivo</field><field name="code">ct.pratica.opposizione_di</field>
+    <field name="prefix">OPP-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_opposizione_pign" model="ir.sequence">
+    <field name="name">Numero pratica Opposizione pignoramento</field><field name="code">ct.pratica.opposizione_pign</field>
+    <field name="prefix">PIG-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_cartelle" model="ir.sequence">
+    <field name="name">Numero pratica Cartelle</field><field name="code">ct.pratica.cartelle</field>
+    <field name="prefix">CAR-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_cqs_pp" model="ir.sequence">
+    <field name="name">Numero pratica Verifica CQS &amp; PP</field><field name="code">ct.pratica.cqs_pp</field>
+    <field name="prefix">CQS-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_revolving" model="ir.sequence">
+    <field name="name">Numero pratica Carte revolving</field><field name="code">ct.pratica.revolving</field>
+    <field name="prefix">REV-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_luce" model="ir.sequence">
+    <field name="name">Numero pratica Luce</field><field name="code">ct.pratica.luce</field>
+    <field name="prefix">LUC-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_gas" model="ir.sequence">
+    <field name="name">Numero pratica Gas</field><field name="code">ct.pratica.gas</field>
+    <field name="prefix">GAS-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_tutela_legale" model="ir.sequence">
+    <field name="name">Numero pratica Tutela Legale</field><field name="code">ct.pratica.tutela_legale</field>
+    <field name="prefix">TUT-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+  <record id="seq_spazio_auto" model="ir.sequence">
+    <field name="name">Numero pratica Spazio Auto</field><field name="code">ct.pratica.spazio_auto</field>
+    <field name="prefix">SPA-%(range_year)s-</field><field name="padding">4</field><field name="use_date_range" eval="True"/><field name="company_id" eval="False"/>
+  </record>
+</odoo>

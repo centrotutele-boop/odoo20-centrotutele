@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_product_saldo_stralcio" model="ir.actions.act_window">
+    <field name="name">Saldo e Stralcio: avanzamento</field><field name="path">ct-prodotto-saldo-stralcio</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','saldo_stralcio')]</field>
+    <field name="context">{'default_service':'saldo_stralcio','group_by':'stage'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_esdebitazione" model="ir.actions.act_window">
+    <field name="name">Esdebitazione: avanzamento</field><field name="path">ct-prodotto-esdebitazione</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','esdebitazione')]</field>
+    <field name="context">{'default_service':'esdebitazione','group_by':'ct_phase_esdebitazione'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_opposizione_di" model="ir.actions.act_window">
+    <field name="name">Opposizione decreto ingiuntivo: avanzamento</field><field name="path">ct-prodotto-opposizione-di</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','opposizione_di')]</field>
+    <field name="context">{'default_service':'opposizione_di','group_by':'ct_phase_opposizione_di'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_opposizione_pign" model="ir.actions.act_window">
+    <field name="name">Opposizione pignoramento: avanzamento</field><field name="path">ct-prodotto-opposizione-pign</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','opposizione_pign')]</field>
+    <field name="context">{'default_service':'opposizione_pign','group_by':'ct_phase_opposizione_pign'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_cartelle" model="ir.actions.act_window">
+    <field name="name">Cartelle: avanzamento</field><field name="path">ct-prodotto-cartelle</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','cartelle')]</field>
+    <field name="context">{'default_service':'cartelle','group_by':'ct_phase_cartelle'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_cqs_pp" model="ir.actions.act_window">
+    <field name="name">Verifica CQS &amp; PP: avanzamento</field><field name="path">ct-prodotto-cqs-pp</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','cqs_pp')]</field>
+    <field name="context">{'default_service':'cqs_pp','group_by':'ct_phase_cqs_pp'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_revolving" model="ir.actions.act_window">
+    <field name="name">Carte revolving: avanzamento</field><field name="path">ct-prodotto-revolving</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','revolving')]</field>
+    <field name="context">{'default_service':'revolving','group_by':'ct_phase_revolving'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_luce" model="ir.actions.act_window">
+    <field name="name">Luce: avanzamento</field><field name="path">ct-prodotto-luce</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','luce')]</field>
+    <field name="context">{'default_service':'luce','group_by':'ct_phase_luce'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_gas" model="ir.actions.act_window">
+    <field name="name">Gas: avanzamento</field><field name="path">ct-prodotto-gas</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','gas')]</field>
+    <field name="context">{'default_service':'gas','group_by':'ct_phase_gas'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_tutela_legale" model="ir.actions.act_window">
+    <field name="name">Tutela Legale: avanzamento</field><field name="path">ct-prodotto-tutela-legale</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','tutela_legale')]</field>
+    <field name="context">{'default_service':'tutela_legale','group_by':'ct_phase_tutela_legale'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+  <record id="action_product_spazio_auto" model="ir.actions.act_window">
+    <field name="name">SPAZIO AUTO: avanzamento</field><field name="path">ct-prodotto-spazio-auto</field><field name="res_model">ct.pratica</field><field name="view_mode">list,form</field>
+    <field name="domain">[('service','=','spazio_auto')]</field>
+    <field name="context">{'default_service':'spazio_auto','group_by':'ct_phase_spazio_auto'}</field>
+    <field name="search_view_id" ref="ct_pratiche.view_ct_pratica_search"/>
+  </record>
+
+  <record id="view_quadro_prodotti" model="ir.ui.view">
+    <field name="name">ct.quadro.form.prodotti</field><field name="model">ct.quadro</field><field name="inherit_id" ref="ct_quadro.view_quadro"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="after">
+        <separator string="Avanzamento per prodotto"/>
+        <div class="text-muted mb-2">Tutti i prodotti, anche senza pratiche. Clic sul prodotto per l'elenco raggruppato per fase; dall'elenco si apre la scheda della pratica.</div>
+        <field name="ct_product_summary" nolabel="1" readonly="1"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_posizioni_search_prodotti" model="ir.ui.view">
+    <field name="name">ct.pratica.quadro.search.prodotti</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_quadro.view_posizioni_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='user_id']" position="after"><field name="service"/></xpath>
+      <xpath expr="//filter[@name='per_assegnatario']" position="after">
+        <filter name="per_prodotto" string="Prodotto" context="{'group_by':'service'}"/>
+        <filter name="per_cliente" string="Cliente" context="{'group_by':'partner_id'}"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_agenda_prodotti" model="ir.ui.view">
+    <field name="name">mail.activity.quadro.list.prodotti</field><field name="model">mail.activity</field><field name="inherit_id" ref="ct_quadro.view_agenda"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='ct_dashboard_case_id']" position="after">
+        <field name="ct_dashboard_partner_id"/><field name="ct_dashboard_service" optional="show"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_agenda_search" model="ir.ui.view">
+    <field name="name">mail.activity.quadro.search</field><field name="model">mail.activity</field><field name="priority" eval="90"/>
+    <field name="arch" type="xml"><search>
+      <field name="ct_dashboard_partner_id" string="Cliente"/>
+      <field name="user_id" string="Assegnatario"/>
+      <field name="summary"/>
+      <filter name="mie" string="Assegnate a me" domain="[('user_id','=',uid)]"/>
+      <separator/>
+      <filter name="scadute" string="Scadute" domain="[('date_deadline','&lt;',context_today().strftime('%Y-%m-%d'))]"/>
+      <filter name="oggi" string="Oggi" domain="[('date_deadline','=',context_today().strftime('%Y-%m-%d'))]"/>
+      <filter name="settimana" string="Prossimi 7 giorni" domain="[('date_deadline','&gt;=',context_today().strftime('%Y-%m-%d')),('date_deadline','&lt;=',(context_today()+relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+      <separator/>
+      <filter name="per_assegnatario" string="Assegnatario" context="{'group_by':'user_id'}"/>
+      <filter name="per_scadenza" string="Scadenza" context="{'group_by':'date_deadline:day'}"/>
+    </search></field>
+  </record>
+  <record id="ct_quadro.action_agenda" model="ir.actions.act_window">
+    <field name="search_view_id" ref="view_agenda_search"/>
+  </record>
+</odoo>

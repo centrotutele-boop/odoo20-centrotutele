@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_pratica_form_flusso" model="ir.ui.view">
+    <field name="name">ct.pratica.form.flusso</field><field name="model">ct.pratica</field>
+    <field name="inherit_id" ref="ct_pratiche.view_ct_pratica_form"/><field name="priority">40</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <field name="ct_flusso_aperti" invisible="1"/>
+      </xpath>
+      <xpath expr="//header" position="inside">
+        <field name="ct_phase_esdebitazione" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'esdebitazione'"/>
+        <field name="ct_phase_opposizione_di" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'opposizione_di'"/>
+        <field name="ct_phase_opposizione_pign" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'opposizione_pign'"/>
+        <field name="ct_phase_cartelle" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'cartelle'"/>
+        <field name="ct_phase_cqs_pp" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'cqs_pp'"/>
+        <field name="ct_phase_revolving" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'revolving'"/>
+        <field name="ct_phase_luce" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'luce'"/>
+        <field name="ct_phase_gas" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'gas'"/>
+        <field name="ct_phase_tutela_legale" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'tutela_legale'"/>
+        <field name="ct_phase_spazio_auto" widget="statusbar" options="{'clickable': '1'}" invisible="service != 'spazio_auto'"/>
+      </xpath>
+      <xpath expr="//div[hasclass('oe_title')]" position="before">
+        <div class="alert alert-info py-1 mb-2" role="status" invisible="not ct_flusso_aperti">
+          Passi obbligatori ancora aperti in questa fase: <field name="ct_flusso_aperti" readonly="1" class="d-inline fw-bold"/> (scheda Flusso)
+        </div>
+      </xpath>
+      <xpath expr="//notebook/page[1]" position="before">
+        <page name="ct_flusso" string="Flusso">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <field name="ct_flusso_progress" widget="progressbar" class="w-50"/>
+            <button name="action_ct_aggiorna_passi" type="object" string="Aggiungi i passi nuovi dei modelli" class="btn-link" groups="base.group_system"/>
+          </div>
+          <field name="ct_passo_ids" nolabel="1">
+            <list editable="bottom" limit="200" create="0" delete="0" decoration-bf="is_current" decoration-muted="state != 'todo'" decoration-success="state == 'done'">
+              <field name="is_current" column_invisible="1"/>
+              <field name="phase_label" string="Fase"/>
+              <field name="name"/>
+              <field name="required" widget="boolean" string="Obbl."/>
+              <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'todo' and required" decoration-muted="state == 'na'" readonly="1"/>
+              <button name="action_done" type="object" icon="fa-check" title="Fatto" invisible="state != 'todo'"/>
+              <button name="action_na" type="object" icon="fa-ban" title="Non applicabile" invisible="state != 'todo'"/>
+              <button name="action_reset" type="object" icon="fa-undo" title="Riapri" invisible="state == 'todo'"/>
+              <field name="note" optional="show"/>
+              <field name="done_date" optional="show"/><field name="done_user_id" optional="hide"/>
+              <field name="description" optional="hide"/>
+            </list>
+          </field>
+          <div class="text-muted small">I passi obbligatori delle fasi precedenti vanno segnati Fatto o Non applicabile prima di far avanzare la pratica. Le fasi di chiusura negativa e l’annullamento sono sempre consentiti.</div>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_pratica_list_flusso" model="ir.ui.view">
+    <field name="name">ct.pratica.list.flusso</field><field name="model">ct.pratica</field><field name="inherit_id" ref="ct_pratiche.view_ct_pratica_list"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='user_id']" position="after"><field name="ct_flusso_progress" widget="progressbar" optional="show"/></xpath></field>
+  </record>
+
+  <record id="view_flusso_passo_list" model="ir.ui.view">
+    <field name="name">ct.flusso.passo.list</field><field name="model">ct.flusso.passo</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="service"/><field name="phase"/><field name="sequence" widget="handle"/><field name="name"/>
+        <field name="required"/><field name="days"/><field name="description" optional="show"/><field name="active" column_invisible="1"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_flusso_passo_search" model="ir.ui.view">
+    <field name="name">ct.flusso.passo.search</field><field name="model">ct.flusso.passo</field>
+    <field name="arch" type="xml">
+      <search><field name="name"/><field name="service"/><field name="phase"/>
+        <filter name="archiviati" string="Archiviati" domain="[('active','=',False)]"/>
+        <filter name="per_tipo" string="Tipo di pratica" context="{'group_by':'service'}"/>
+        <filter name="per_fase" string="Fase" context="{'group_by':'phase'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_flusso_passo" model="ir.actions.act_window">
+    <field name="name">Modelli dei flussi</field><field name="res_model">ct.flusso.passo</field><field name="path">ct-flussi</field>
+    <field name="view_mode">list</field><field name="context">{'search_default_per_tipo': 1, 'search_default_per_fase': 1}</field>
+    <field name="help" type="html"><p>I passi si aggiungono alle nuove pratiche. Per le pratiche esistenti usa “Aggiungi i passi nuovi dei modelli” nella scheda Flusso.</p></field>
+  </record>
+  <menuitem id="menu_flussi" name="Modelli dei flussi" parent="ct_quadro.menu_quadro_root" action="action_flusso_passo" sequence="50" groups="base.group_system"/>
+</odoo>

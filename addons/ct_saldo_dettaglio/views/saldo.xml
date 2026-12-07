@@ -1,0 +1,98 @@
+<odoo>
+    <record id="view_saldo_dettaglio" model="ir.ui.view">
+        <field name="name">ct.pratica.form.saldo.dettaglio</field>
+        <field name="model">ct.pratica</field>
+        <field name="inherit_id" ref="ct_prodotti.view_prodotti_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <div invisible="service != 'saldo_stralcio'">
+                        <label for="ct_saldo_title"/>
+                        <h1><field name="ct_saldo_title"/></h1>
+                    </div>
+                    <div invisible="service == 'saldo_stralcio'">
+                        <label for="name"/><h1><field name="name"/></h1>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='creditor_id']" position="attributes">
+                <attribute name="string">Titolare del credito</attribute>
+                <attribute name="domain">[('id','!=',partner_id),('type','=','contact'),'|',('is_company','=',True),('ct_creditor_type','!=',False)] if service == 'saldo_stralcio' else [('id','!=',partner_id)]</attribute>
+                <attribute name="options">{'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='contract_ref']" position="attributes">
+                <attribute name="invisible">service == 'saldo_stralcio'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="attributes">
+                <attribute name="readonly">service == 'saldo_stralcio'</attribute>
+            </xpath>
+            <xpath expr="//group[./group/field[@name='debt_amount']]" position="before">
+                <group invisible="service != 'saldo_stralcio'">
+                    <group string="Debitore · recapiti da anagrafica">
+                        <field name="ct_debtor_phone" widget="phone"/><field name="ct_debtor_mobile" widget="phone"/>
+                        <field name="ct_debtor_email" widget="email"/><field name="ct_debtor_cf"/>
+                    </group>
+                    <group string="Lavoro e reddito">
+                        <field name="ct_employer_id"/><field name="ct_salary_month"/>
+                    </group>
+                </group>
+                <group invisible="service != 'saldo_stralcio'">
+                    <group string="Società di recupero">
+                        <field name="ct_recovery_companies" invisible="1"/>
+                        <field name="ct_recovery_company_id" domain="[('id','in',ct_recovery_companies)]" options="{'no_create': True}"/>
+                        <field name="ct_company_mobile" widget="phone" invisible="not ct_recovery_company_id"/>
+                        <field name="ct_company_phone" widget="phone" invisible="not ct_recovery_company_id"/>
+                        <field name="ct_company_email" widget="email" invisible="not ct_recovery_company_id"/>
+                        <field name="ct_company_pec" widget="email" invisible="not ct_recovery_company_id"/>
+                    </group>
+                    <group string="Addetto al recupero / avvocato">
+                        <field name="ct_recovery_people" invisible="1"/>
+                        <field name="ct_recovery_person_id" domain="[('id','in',ct_recovery_people)]" options="{'no_create': True}"/>
+                        <field name="ct_recovery_person_mobile" widget="phone" invisible="not ct_recovery_person_id"/>
+                        <field name="ct_recovery_person_phone" widget="phone" invisible="not ct_recovery_person_id"/>
+                        <field name="ct_recovery_person_email" widget="email" invisible="not ct_recovery_person_id"/>
+                        <field name="ct_recovery_person_pec" widget="email" invisible="not ct_recovery_person_id"/>
+                    </group>
+                </group>
+                <separator string="Contratti e singoli crediti" invisible="service != 'saldo_stralcio'"/>
+                <group invisible="service != 'saldo_stralcio' or not contract_ref">
+                    <field name="contract_ref" string="Riferimento storico" readonly="1"/>
+                </group>
+                <div class="text-muted" invisible="service != 'saldo_stralcio' or ct_contract_ids or not debt_amount">Il monte debito attuale è quello storico. Aggiungendo il dettaglio, verrà sostituito dalla somma dei contratti inseriti.</div>
+                <field name="ct_contract_ids" nolabel="1" invisible="service != 'saldo_stralcio'">
+                    <list editable="bottom">
+                        <control><create string="+ Aggiungi contratto"/></control>
+                        <field name="currency_id" column_invisible="True"/>
+                        <field name="ndg"/><field name="contract_number"/><field name="amount"/>
+                    </list>
+                </field>
+                <group invisible="service != 'saldo_stralcio'">
+                    <group string="Debito, proposta e compenso">
+                        <field name="debt_amount" string="Monte debito" readonly="1"/>
+                        <field name="offered_amount" string="Importo proposto"/>
+                        <field name="ct_fee_percent"/><field name="ct_fee_amount"/>
+                    </group>
+                    <group string="Accordo transattivo">
+                        <field name="agreed_amount" string="Importo accettato"/>
+                        <field name="payment_deadline" string="Pagare entro"/>
+                        <field name="payment_mode"/><field name="installment_count" invisible="payment_mode != 'rateale'"/>
+                    </group>
+                    <group string="Proposta e liberatoria">
+                        <field name="proposal_date"/><field name="reply_deadline"/><field name="release_received"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//group[./group/field[@name='debt_amount']]" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_saldo_title_list" model="ir.ui.view">
+        <field name="name">ct.pratica.list.saldo.title</field>
+        <field name="model">ct.pratica</field>
+        <field name="inherit_id" ref="ct_prodotti.view_prodotti_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="replace"><field name="ct_saldo_title"/></xpath>
+        </field>
+    </record>
+</odoo>

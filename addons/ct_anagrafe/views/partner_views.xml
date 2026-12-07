@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_partner_form_anagrafe" model="ir.ui.view">
+    <field name="name">res.partner.form.ct.anagrafe</field><field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/><field name="priority">60</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <header groups="ct_team.group_ct_operatore,base.group_system" invisible="type != 'contact'">
+          <button name="action_ct_nuova_pratica" type="object" string="Nuova pratica" class="btn-primary" icon="fa-plus"/>
+        </header>
+      </xpath>
+      <xpath expr="//div[@name='button_box']" position="after">
+        <div class="alert alert-warning mb-2" role="alert" groups="base.group_user_regular,base.group_system" invisible="not ct_is_client or not ct_missing">
+          <strong>Anagrafica incompleta.</strong> Mancano: <field name="ct_missing" readonly="1" class="d-inline"/>
+        </div>
+      </xpath>
+      <xpath expr="//group[@name='ct_person_data']//field[@name='ct_first_name']" position="after">
+        <field name="ct_sesso" widget="radio" options="{'horizontal': true}"/>
+      </xpath>
+      <xpath expr="//group[@name='ct_person_data']//field[@name='ct_fiscal_code']" position="after">
+        <field name="ct_cf_note" nolabel="1" colspan="2" readonly="1" invisible="not ct_cf_note" class="text-warning"/>
+      </xpath>
+      <xpath expr="//page[@name='ct_employment']//field[@name='ct_employment']" position="after">
+        <field name="ct_ente_pensionistico" invisible="ct_employment != 'pensionato'" placeholder="Es. INPS, INPS ex INPDAP"/>
+      </xpath>
+      <xpath expr="//sheet/notebook/page[1]" position="before">
+        <page name="ct_pratiche_cliente" string="Pratiche" groups="ct_team.group_ct_operatore,base.group_system" invisible="type != 'contact'">
+          <div class="mb-2"><button name="action_ct_nuova_pratica" type="object" string="Nuova pratica" class="btn-secondary" icon="fa-plus"/></div>
+          <field name="ct_pratica_ids" readonly="1" context="{'form_view_ref': 'ct_pratiche.view_ct_pratica_form'}">
+            <list default_order="id desc" decoration-muted="stage in ('chiusa_positiva','chiusa_negativa','annullata')">
+              <field name="ct_code"/><field name="service"/><field name="ct_display_phase"/><field name="stage" column_invisible="1"/>
+              <field name="creditor_id"/><field name="user_id"/><field name="ct_esito" optional="show"/><field name="ct_date_open" optional="show"/>
+            </list>
+          </field>
+        </page>
+        <page name="ct_profilo_cliente" string="Profilo cliente" groups="base.group_user_regular,base.group_system" invisible="type != 'contact'">
+          <group>
+            <group>
+              <field name="ct_is_client"/><field name="ct_operatore_id" options="{'no_create': True}"/>
+              <field name="ct_fonte"/><field name="ct_privacy_date"/>
+            </group>
+            <group invisible="is_company">
+              <field name="ct_professione"/>
+            </group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_partner_form_pratiche_operatore" model="ir.ui.view">
+    <field name="name">res.partner.form.ct.pratiche.operatore</field><field name="model">res.partner</field>
+    <field name="inherit_id" ref="ct_pratiche.view_partner_form_ct_pratiche"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[@name='action_ct_pratiche']" position="attributes">
+        <attribute name="groups">ct_team.group_ct_operatore,base.group_system</attribute>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_new_contact_anagrafe" model="ir.ui.view">
+    <field name="name">res.partner.form.ct.guidata.anagrafe</field><field name="model">res.partner</field>
+    <field name="inherit_id" ref="ct_anagrafica_guidata.view_new_contact"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <header>
+          <button name="action_ct_nuova_pratica" type="object" string="Salva e apri una pratica" class="btn-primary" icon="fa-plus"
+                  groups="ct_team.group_ct_operatore,base.group_system" invisible="not ct_contact_kind"/>
+        </header>
+      </xpath>
+      <xpath expr="//group[@name='ct_new_person']//field[@name='ct_first_name']" position="after">
+        <field name="ct_sesso" widget="radio" options="{'horizontal': true}"/>
+      </xpath>
+      <xpath expr="//group[@name='ct_new_person']//field[@name='ct_fiscal_code']" position="after">
+        <field name="ct_cf_note" nolabel="1" colspan="2" readonly="1" invisible="not ct_cf_note" class="text-warning"/>
+        <div colspan="2" class="text-muted small" invisible="ct_fiscal_code">Inserisci il codice fiscale per compilare nascita e sesso, oppure compila cognome, nome, sesso, data e luogo di nascita per calcolarlo.</div>
+      </xpath>
+      <xpath expr="//group[@name='ct_new_person']//field[@name='ct_employment']" position="after">
+        <field name="ct_ente_pensionistico" invisible="ct_employment != 'pensionato'" placeholder="Es. INPS, INPS ex INPDAP"/>
+      </xpath>
+      <xpath expr="//group[@name='ct_new_person']" position="after">
+        <group string="3 · Residenza" name="ct_new_residence" groups="base.group_user_regular,base.group_partner_manager,base.group_system" invisible="ct_contact_kind != 'persona'">
+          <group>
+            <field name="street" string="Indirizzo"/><field name="street2" string="Presso / interno"/>
+            <field name="zip" string="CAP"/><field name="city" string="Comune"/>
+          </group>
+          <group><field name="state_id" string="Provincia" options="{'no_create': True}"/><field name="country_id" options="{'no_create': True}"/></group>
+        </group>
+        <group string="4 · Profilo cliente" name="ct_new_profile" groups="base.group_user_regular,base.group_partner_manager,base.group_system" invisible="ct_contact_kind != 'persona'">
+          <group><field name="ct_professione"/></group>
+          <group><field name="ct_fonte"/><field name="ct_operatore_id" options="{'no_create': True}"/><field name="ct_privacy_date"/></group>
+        </group>
+      </xpath>
+      <xpath expr="//group[@name='ct_new_company']" position="after">
+        <group string="4 · Profilo cliente" name="ct_new_company_profile" groups="base.group_user_regular,base.group_partner_manager,base.group_system" invisible="ct_contact_kind != 'azienda'">
+          <group><field name="ct_fonte"/><field name="ct_operatore_id" options="{'no_create': True}"/></group>
+          <group><field name="ct_privacy_date"/></group>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_clienti_list" model="ir.ui.view">
+    <field name="name">res.partner.list.ct.clienti</field><field name="model">res.partner</field><field name="priority">90</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="display_name" string="Cliente"/><field name="ct_fiscal_code"/><field name="ct_mobile" widget="phone"/><field name="email" optional="show"/>
+        <field name="city" optional="show"/><field name="ct_pratica_open_count"/><field name="ct_operatore_id" optional="show"/>
+        <field name="ct_missing" optional="show" decoration-warning="ct_missing"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_clienti_search" model="ir.ui.view">
+    <field name="name">res.partner.search.ct.clienti</field><field name="model">res.partner</field><field name="priority">90</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name" string="Nome, codice fiscale, telefono" filter_domain="['|','|','|','|',('name','ilike',self),('ct_fiscal_code','ilike',self),('ct_mobile','ilike',self),('phone','ilike',self),('vat','ilike',self)]"/>
+        <field name="ct_operatore_id"/>
+        <filter name="aperte" string="Con pratiche aperte" domain="[('ct_pratica_ids.stage','not in',['chiusa_positiva','chiusa_negativa','annullata'])]"/>
+        <filter name="incompleti" string="Anagrafica incompleta" domain="[('ct_missing','!=',False)]"/>
+        <filter name="miei" string="Seguiti da me" domain="[('ct_operatore_id','=',uid)]"/>
+        <separator/>
+        <filter name="persone" string="Persone" domain="[('is_company','=',False)]"/>
+        <filter name="aziende" string="Aziende" domain="[('is_company','=',True)]"/>
+        <filter name="per_operatore" string="Operatore" context="{'group_by':'ct_operatore_id'}"/>
+        <filter name="per_fonte" string="Come ci ha conosciuto" context="{'group_by':'ct_fonte'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_clienti" model="ir.actions.act_window">
+    <field name="name">Clienti</field><field name="res_model">res.partner</field><field name="path">ct-clienti</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('ct_is_client','=',True)]</field>
+    <field name="context">{'default_ct_is_client': True, 'default_type': 'contact'}</field>
+    <field name="search_view_id" ref="view_clienti_search"/>
+  </record>
+  <record id="action_clienti_list_view" model="ir.actions.act_window.view">
+    <field name="sequence">1</field><field name="view_mode">list</field><field name="view_id" ref="view_clienti_list"/><field name="act_window_id" ref="action_clienti"/>
+  </record>
+  <record id="action_clienti_form_view" model="ir.actions.act_window.view">
+    <field name="sequence">2</field><field name="view_mode">form</field><field name="view_id" ref="base.view_partner_form"/><field name="act_window_id" ref="action_clienti"/>
+  </record>
+</odoo>
